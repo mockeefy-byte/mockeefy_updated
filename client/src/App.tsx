@@ -61,6 +61,7 @@ import JobManagement from "./pages/admin/JobManagement";
 import SkillManagement from "./pages/admin/SkillManagement";
 import BookingSearch from "./pages/admin/BookingSearch"; // Demo route
 import PayoutManagement from "./pages/admin/PayoutManagement";
+import { usePageTitle } from "./hooks/usePageTitle";
 
 
 const queryClient = new QueryClient();
@@ -68,6 +69,9 @@ const queryClient = new QueryClient();
 // Initial Auth Check Loader
 function AppRoutes() {
   const { user, isLoading } = useAuth();
+  
+  // Apply dynamic page title and favicon
+  usePageTitle();
 
   // GLOBAL AUTH LOADER: Prevents any route rendering until auth check completes.
   // This solves the flicker issue completely.
